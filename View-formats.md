@@ -124,8 +124,8 @@ $mol_app_users_item $mol_rower childs /
 
 ```json
 {
-	"$mol_app_users": {
-		"_extends": "$mol_viewer",
+	"mol_app_users": {
+		"_extends": "mol_viewer",
 		"childs": [
 			{
 				"_prop": "filter",
