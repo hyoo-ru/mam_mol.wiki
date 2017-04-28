@@ -3,30 +3,43 @@ Comparison of component description formats. We use `view.tree` because it is co
 # view.tree
 
 ```tree
-$mol_app_users $mol_viewer childs /
-	< filter $mol_stringer
-		hint =Search users on GitHub
-		value > searchQuery =
-	< bodier $mol_scroller childs < body / < lister $mol_lister rows < userRows /
-	< controller $mol_rower childs /
-		< reloader $mol_clicker_minor
-			childs / =Reload
-			eventClick > eventReload null
-		< adder $mol_clicker_minor
-			enabled < loaded false 
-			childs / =Add
-			eventClick > eventAdd null
-		< saver $mol_clicker_major
-			enabled < changed false 
-			childs / =Save
-			eventClick > eventSave null
-		< messager $mol_viewer childs / < saverResult =
+$mol_app_users $mol_view
+	sub /
+		<= Filter $mol_string
+			hint \Search users on GitHub
+			value?val <=> filter_query?val \
+		<= Body $mol_scroll
+			sub <= body /
+				<= List $mol_list
+					rows <= user_rows /
+		<= Controls $mol_row
+			sub /
+				<= Reload $mol_button_minor
+					sub /
+						\Reload
+					event_click?val <=> event_reload?val null
+				<= Add $mol_button_minor
+					enabled <= loaded false 
+					sub /
+						\Add
+					event_click?val <=> event_add?val null
+				<= Save $mol_button_major
+					enabled <= changed false 
+					sub /
+						\Save
+					event_click?val <=> event_save?val null
+				<= Message $mol_view
+					sub /
+						<= save_result \
 
-$mol_app_users_item $mol_rower childs /
-	< titler $mol_stringer value > title =
-	< dropper $mol_clicker_minor
-		childs / =Drop
-		eventClick > eventDrop null
+$mol_app_users_item $mol_row
+	sub /
+		<= Titler $mol_string
+			value?val <=> title?val \
+		<= Drop $mol_button_minor
+			sub /
+				\Drop
+			event_click?val <=> event_drop?val null
 ```
 
 # view.xml
