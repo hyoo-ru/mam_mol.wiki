@@ -47,85 +47,85 @@ $mol_app_users_item $mol_row
 ```xml
 <defs:defs xmlns:defs="mol_defs"  xmlns:def="mol_def" xmlns:prop="mol_prop" xmlns="mol_arg">
 	
-	<def:mol_app_users extends="mol_viewer">
+	<def:mol_app_users extends="mol_view">
 		<prop:sub>
 			
-			<prop:filter extends="mol_stringer">
+			<prop:Filter extends="mol_string">
 				<hint>Search users on GitHub</hint>
 				<value way="two">
 					<prop:searchQuery string="" />
 				</value>
-			</prop:filter>
+			</prop:Filter>
 			
-			<prop:bodier extends="mol_scoller">
+			<prop:Body extends="mol_scoll">
 				<sub>
 					<prop:body>
-						<prop:lister extends="mol_lister">
+						<prop:List extends="mol_list">
 							<rows>
-								<prop:userRows />
+								<prop:user_rows />
 							</rows>
-						</prop:lister>
+						</prop:List>
 					</prop:body>
 				</sub>
-			</prop:bodier>
+			</prop:Body>
 			
-			<prop:controller extends="mol_rower">
+			<prop:Controls extends="mol_row">
 				<sub>
 					
-					<prop:reloader extends="mol_clicker_minor">
+					<prop:Reload extends="mol_button_minor">
 						<sub>Reload</sub>
-						<eventClick way="two">
-							<prop:eventReload value="null"/>
-						</eventClick>
-					</prop:reloader>
+						<event_click way="bidi">
+							<prop:event_reload value="null" />
+						</event_click>
+					</prop:Reload>
 
-					<prop:adder extends="mol_clicker_minor">
+					<prop:Add extends="mol_button_minor">
 						<sub>Add</sub>
 						<enabled>
 							<prop:loaded value="false" />
 						</enabled>
-						<eventClick way="two">
-							<prop:eventAdd value="null"/>
-						</eventClick>
-					</prop:adder>
+						<event_click way="bidi">
+							<prop:event_add value="null" />
+						</event_click>
+					</prop:Add>
 
-					<prop:saver extends="mol_clicker_major">
+					<prop:Save extends="mol_button_major">
 						<sub>Save</sub>
 						<enabled>
 							<prop:changed value="false" />
 						</enabled>
-						<eventClick way="two">
-							<prop:eventSave value="null"/>
-						</eventClick>
-					</prop:saver>
+						<event_click way="two">
+							<prop:event_save value="null" />
+						</event_click>
+					</prop:Save>
 					
-					<prop:messager extends="mol_viewer">
+					<prop:Message extends="mol_view">
 						<sub>
-							<prop:saverResult string=""/>
+							<prop:save_result string="" />
 						</sub>
-					</prop:messager>
+					</prop:Message>
 
 				</sub>
-			</prop:controller>
+			</prop:Controls>
 			
 		</prop:sub>
 	</def:mol_app_users>
 	
-	<def:mol_app_users_item extends="mol_rower">
+	<def:mol_app_users_item extends="mol_row">
 		<sub>
 			
-			<prop:titler extends="mol_stringer">
-				<value way="two">
+			<prop:Title extends="mol_string">
+				<value way="bidi">
 					<prop:title string="" />
 				</value>
-			</prop:titler>
+			</prop:Title>
 			
-			<prop:dropper extends="mol_clicker_minor">
+			<prop:Drop extends="mol_button_minor">
 				<sub>Drop</sub>
-				<eventClick way="two">
-					<prop:eventDrop value="null"/>
-				</eventClick>
-			</prop:dropper>
+				<event_click way="bidi">
+					<prop:event_drop value="null" />
+				</event_click>
+			</prop:Drop>
 			
 		</sub>
 	</def:mol_app_users_item>
@@ -138,29 +138,29 @@ $mol_app_users_item $mol_row
 ```json
 {
 	"mol_app_users": {
-		"_extends": "mol_viewer",
+		"_extends": "mol_view",
 		"sub": [
 			{
-				"_prop": "filter",
-				"_extends": "mol_stringer",
+				"_prop": "Filter",
+				"_extends": "mol_string",
 				"hint": "Search users on GitHub",
 				"value": {
-					"_prop": "searchQuery",
+					"_prop": "search_query",
 					"_value": "",
-					"_way": 2
+					"_way": 'bidi'
 				}
 			},
 			{
-				"_prop": "bodier",
-				"_extends": "mol_scroller",
+				"_prop": "Body",
+				"_extends": "mol_scroll",
 				"sub": {
 					"_prop": "body",
 					"_value": [
 						{
-							"_prop": "lister",
-							"_extends": "mol_lister",
+							"_prop": "List",
+							"_extends": "mol_list",
 							"rows": {
-								"_prop": "userRows",
+								"_prop": "user_rows",
 								"_value": []
 							}
 						}
@@ -168,24 +168,24 @@ $mol_app_users_item $mol_row
 				}
 			},
 			{
-				"_prop": "controller",
-				"_extends": "mol_rower",
+				"_prop": "Controls",
+				"_extends": "mol_row",
 				"sub": [
 					{
-						"_prop": "reloader",
-						"_extends": "mol_clicker_minor",
+						"_prop": "Reload",
+						"_extends": "mol_button_minor",
 						"sub": [
 							"Reload"
 						],
-						"eventClick": {
-							"_prop": "eventReload",
+						"event_click": {
+							"_prop": "event_reload",
 							"_value": null,
-							"_way": 2
+							"_way": 'bidi'
 						}
 					},
 					{
-						"_prop": "adder",
-						"_extends": "mol_clicker_minor",
+						"_prop": "Add",
+						"_extends": "mol_button_minor",
 						"sub": [
 							"Add"
 						],
@@ -193,15 +193,15 @@ $mol_app_users_item $mol_row
 							"_prop": "loaded",
 							"_value": false
 						},
-						"eventClick": {
-							"_prop": "eventAdd",
+						"event_click": {
+							"_prop": "event_add",
 							"_value": null,
-							"_way": 2
+							"_way": 'bidi'
 						}
 					},
 					{
-						"_prop": "saver",
-						"_extends": "mol_clicker_major",
+						"_prop": "Save",
+						"_extends": "mol_button_major",
 						"sub": [
 							"Save"
 						],
@@ -209,18 +209,18 @@ $mol_app_users_item $mol_row
 							"_prop": "changed",
 							"_value": false
 						},
-						"eventClick": {
-							"_prop": "eventSave",
+						"event_click": {
+							"_prop": "event_save",
 							"_value": null,
-							"_way": 2
+							"_way": 'bidi'
 						}
 					},
 					{
-						"_prop": "messager",
-						"_extends": "mol_viewer",
+						"_prop": "Message",
+						"_extends": "mol_view",
 						"sub": [
 							{
-								"_prop": "saverResult",
+								"_prop": "save_result",
 								"_value": ""
 							}
 						]
@@ -230,25 +230,25 @@ $mol_app_users_item $mol_row
 		]
 	},
 	"mol_app_users_item": {
-		"_extends": "mol_rower",
+		"_extends": "mol_row",
 		"sub": [
 			{
-				"_prop": "titler",
-				"_extends": "mol_stringer",
+				"_prop": "Title",
+				"_extends": "mol_string",
 				"value": {
 					"_prop": "title",
 					"_value": "",
-					"_way": 2
+					"_way": 'bidi'
 				}
 			},
 			{
-				"_prop": "dropper",
-				"_extends": "mol_clicker_minor",
+				"_prop": "Drop",
+				"_extends": "mol_button_minor",
 				"sub": [ "Drop" ] ,
-				"eventClick": {
-					"_prop": "eventDrop",
+				"event_click": {
+					"_prop": "event_drop",
 					"_value": null,
-					"_way": 2
+					"_way": 'bidi'
 				}
 			}
 		]
