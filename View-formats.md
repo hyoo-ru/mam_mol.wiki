@@ -74,9 +74,7 @@ $mol_app_users_item $mol_row
 					
 					<prop:Reload extends="mol_button_minor">
 						<sub>Reload</sub>
-						<event_click way="bidi">
-							<prop:event_reload value="null" />
-						</event_click>
+						<event_click bidi="event_reload" value="null" />
 					</prop:Reload>
 
 					<prop:Add extends="mol_button_minor">
@@ -84,9 +82,7 @@ $mol_app_users_item $mol_row
 						<enabled>
 							<prop:loaded value="false" />
 						</enabled>
-						<event_click way="bidi">
-							<prop:event_add value="null" />
-						</event_click>
+						<event_click bidi="event_add" value="null" />
 					</prop:Add>
 
 					<prop:Save extends="mol_button_major">
@@ -94,9 +90,7 @@ $mol_app_users_item $mol_row
 						<enabled>
 							<prop:changed value="false" />
 						</enabled>
-						<event_click way="two">
-							<prop:event_save value="null" />
-						</event_click>
+						<event_click bidi="event_save" value="null" />
 					</prop:Save>
 					
 					<prop:Message extends="mol_view">
@@ -115,16 +109,12 @@ $mol_app_users_item $mol_row
 		<sub>
 			
 			<prop:Title extends="mol_string">
-				<value way="bidi">
-					<prop:title string="" />
-				</value>
+				<value bidi="title" string="" />
 			</prop:Title>
 			
 			<prop:Drop extends="mol_button_minor">
 				<sub>Drop</sub>
-				<event_click way="bidi">
-					<prop:event_drop value="null" />
-				</event_click>
+				<event_click bidi="event_drop" value="null" />
 			</prop:Drop>
 			
 		</sub>
@@ -145,9 +135,8 @@ $mol_app_users_item $mol_row
 				"_extends": "mol_string",
 				"hint": "Search users on GitHub",
 				"value": {
-					"_prop": "search_query",
-					"_value": "",
-					"_way": "bidi"
+					"_bidi": "search_query",
+					"_value": ""
 				}
 			},
 			{
@@ -178,9 +167,8 @@ $mol_app_users_item $mol_row
 							"Reload"
 						],
 						"event_click": {
-							"_prop": "event_reload",
-							"_value": null,
-							"_way": "bidi"
+							"_bidi": "event_reload",
+							"_value": null
 						}
 					},
 					{
@@ -194,9 +182,8 @@ $mol_app_users_item $mol_row
 							"_value": false
 						},
 						"event_click": {
-							"_prop": "event_add",
+							"_bidi": "event_add",
 							"_value": null,
-							"_way": "bidi"
 						}
 					},
 					{
@@ -210,9 +197,8 @@ $mol_app_users_item $mol_row
 							"_value": false
 						},
 						"event_click": {
-							"_prop": "event_save",
-							"_value": null,
-							"_way": "bidi"
+							"_bidi": "event_save",
+							"_value": null
 						}
 					},
 					{
@@ -236,9 +222,8 @@ $mol_app_users_item $mol_row
 				"_prop": "Title",
 				"_extends": "mol_string",
 				"value": {
-					"_prop": "title",
+					"_bidi": "title",
 					"_value": "",
-					"_way": "bidi"
 				}
 			},
 			{
@@ -246,9 +231,8 @@ $mol_app_users_item $mol_row
 				"_extends": "mol_button_minor",
 				"sub": [ "Drop" ] ,
 				"event_click": {
-					"_prop": "event_drop",
+					"_bidi": "event_drop",
 					"_value": null,
-					"_way": "bidi"
 				}
 			}
 		]
