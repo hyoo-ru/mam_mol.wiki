@@ -147,7 +147,7 @@ $mol_app_users_item $mol_row
 				"value": {
 					"_prop": "search_query",
 					"_value": "",
-					"_way": 'bidi'
+					"_way": "bidi"
 				}
 			},
 			{
@@ -180,7 +180,7 @@ $mol_app_users_item $mol_row
 						"event_click": {
 							"_prop": "event_reload",
 							"_value": null,
-							"_way": 'bidi'
+							"_way": "bidi"
 						}
 					},
 					{
@@ -196,7 +196,7 @@ $mol_app_users_item $mol_row
 						"event_click": {
 							"_prop": "event_add",
 							"_value": null,
-							"_way": 'bidi'
+							"_way": "bidi"
 						}
 					},
 					{
@@ -212,7 +212,7 @@ $mol_app_users_item $mol_row
 						"event_click": {
 							"_prop": "event_save",
 							"_value": null,
-							"_way": 'bidi'
+							"_way": "bidi"
 						}
 					},
 					{
@@ -238,7 +238,7 @@ $mol_app_users_item $mol_row
 				"value": {
 					"_prop": "title",
 					"_value": "",
-					"_way": 'bidi'
+					"_way": "bidi"
 				}
 			},
 			{
@@ -248,7 +248,7 @@ $mol_app_users_item $mol_row
 				"event_click": {
 					"_prop": "event_drop",
 					"_value": null,
-					"_way": 'bidi'
+					"_way": "bidi"
 				}
 			}
 		]
