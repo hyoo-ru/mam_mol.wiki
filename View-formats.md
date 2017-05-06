@@ -48,7 +48,7 @@ $mol_app_users_item $mol_row
 <defs:defs xmlns:defs="mol_defs"  xmlns:def="mol_def" xmlns:prop="mol_prop" xmlns="mol_arg">
 	
 	<def:mol_app_users extends="mol_viewer">
-		<prop:childs>
+		<prop:sub>
 			
 			<prop:filter extends="mol_stringer">
 				<hint>Search users on GitHub</hint>
@@ -58,7 +58,7 @@ $mol_app_users_item $mol_row
 			</prop:filter>
 			
 			<prop:bodier extends="mol_scoller">
-				<childs>
+				<sub>
 					<prop:body>
 						<prop:lister extends="mol_lister">
 							<rows>
@@ -66,21 +66,21 @@ $mol_app_users_item $mol_row
 							</rows>
 						</prop:lister>
 					</prop:body>
-				</childs>
+				</sub>
 			</prop:bodier>
 			
 			<prop:controller extends="mol_rower">
-				<childs>
+				<sub>
 					
 					<prop:reloader extends="mol_clicker_minor">
-						<childs>Reload</childs>
+						<sub>Reload</sub>
 						<eventClick way="two">
 							<prop:eventReload value="null"/>
 						</eventClick>
 					</prop:reloader>
 
 					<prop:adder extends="mol_clicker_minor">
-						<childs>Add</childs>
+						<sub>Add</sub>
 						<enabled>
 							<prop:loaded value="false" />
 						</enabled>
@@ -90,7 +90,7 @@ $mol_app_users_item $mol_row
 					</prop:adder>
 
 					<prop:saver extends="mol_clicker_major">
-						<childs>Save</childs>
+						<sub>Save</sub>
 						<enabled>
 							<prop:changed value="false" />
 						</enabled>
@@ -100,19 +100,19 @@ $mol_app_users_item $mol_row
 					</prop:saver>
 					
 					<prop:messager extends="mol_viewer">
-						<childs>
+						<sub>
 							<prop:saverResult string=""/>
-						</childs>
+						</sub>
 					</prop:messager>
 
-				</childs>
+				</sub>
 			</prop:controller>
 			
-		</prop:childs>
+		</prop:sub>
 	</def:mol_app_users>
 	
 	<def:mol_app_users_item extends="mol_rower">
-		<childs>
+		<sub>
 			
 			<prop:titler extends="mol_stringer">
 				<value way="two">
@@ -121,13 +121,13 @@ $mol_app_users_item $mol_row
 			</prop:titler>
 			
 			<prop:dropper extends="mol_clicker_minor">
-				<childs>Drop</childs>
+				<sub>Drop</sub>
 				<eventClick way="two">
 					<prop:eventDrop value="null"/>
 				</eventClick>
 			</prop:dropper>
 			
-		</childs>
+		</sub>
 	</def:mol_app_users_item>
 
 </defs:defs>
@@ -139,7 +139,7 @@ $mol_app_users_item $mol_row
 {
 	"mol_app_users": {
 		"_extends": "mol_viewer",
-		"childs": [
+		"sub": [
 			{
 				"_prop": "filter",
 				"_extends": "mol_stringer",
@@ -153,7 +153,7 @@ $mol_app_users_item $mol_row
 			{
 				"_prop": "bodier",
 				"_extends": "mol_scroller",
-				"childs": {
+				"sub": {
 					"_prop": "body",
 					"_value": [
 						{
@@ -170,11 +170,11 @@ $mol_app_users_item $mol_row
 			{
 				"_prop": "controller",
 				"_extends": "mol_rower",
-				"childs": [
+				"sub": [
 					{
 						"_prop": "reloader",
 						"_extends": "mol_clicker_minor",
-						"childs": [
+						"sub": [
 							"Reload"
 						],
 						"eventClick": {
@@ -186,7 +186,7 @@ $mol_app_users_item $mol_row
 					{
 						"_prop": "adder",
 						"_extends": "mol_clicker_minor",
-						"childs": [
+						"sub": [
 							"Add"
 						],
 						"enabled": {
@@ -202,7 +202,7 @@ $mol_app_users_item $mol_row
 					{
 						"_prop": "saver",
 						"_extends": "mol_clicker_major",
-						"childs": [
+						"sub": [
 							"Save"
 						],
 						"enabled": {
@@ -218,7 +218,7 @@ $mol_app_users_item $mol_row
 					{
 						"_prop": "messager",
 						"_extends": "mol_viewer",
-						"childs": [
+						"sub": [
 							{
 								"_prop": "saverResult",
 								"_value": ""
@@ -231,7 +231,7 @@ $mol_app_users_item $mol_row
 	},
 	"mol_app_users_item": {
 		"_extends": "mol_rower",
-		"childs": [
+		"sub": [
 			{
 				"_prop": "titler",
 				"_extends": "mol_stringer",
@@ -244,7 +244,7 @@ $mol_app_users_item $mol_row
 			{
 				"_prop": "dropper",
 				"_extends": "mol_clicker_minor",
-				"childs": [ "Drop" ] ,
+				"sub": [ "Drop" ] ,
 				"eventClick": {
 					"_prop": "eventDrop",
 					"_value": null,
