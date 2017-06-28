@@ -6,7 +6,7 @@ Comparison of component description formats. We use `view.tree` because it is co
 $mol_app_users $mol_page
 	head /
 		<= Filter $mol_string
-			hint \Search users on GitHub
+			hint @ filter_hint \Search users on GitHub
 			value?val <=> filter_query?val \
 	body /
 		<= List $mol_list
@@ -14,22 +14,18 @@ $mol_app_users $mol_page
 	Foot $mol_row
 		sub /
 			<= Reload $mol_button_minor
-				sub /
-					\Reload
+				title \Reload
 				event_click?val <=> event_reload?val null
 			<= Add $mol_button_minor
 				enabled <= loaded false 
-				sub /
-					\Add
+				title \Add
 				event_click?val <=> event_add?val null
 			<= Save $mol_button_major
 				enabled <= changed false 
-				sub /
-					\Save
+				title \Save
 				event_click?val <=> event_save?val null
-			<= Message $mol_view
-				sub /
-					<= save_result \
+			<= Message $mol_status
+				status <= users_master /
 
 $mol_app_users_item $mol_row
 	sub /
@@ -39,6 +35,73 @@ $mol_app_users_item $mol_row
 			sub /
 				\Drop
 			event_click?val <=> event_drop?val null
+```
+
+# view.html
+
+```html
+<mol_page bind=mol_app_users>
+	
+	<head>
+		
+		<mol_string bind=Filter>
+			<hint locale="filter_hint" value="Search users on GitHub" />
+			<value bidi=filter_query value="" />
+		</mol_string>
+		
+	</head>
+	
+	<body>
+		
+		<mol_list bind=List>
+			<rows bind=user_rows></rows>
+		</mol_list>
+		
+	</body>
+		
+	<mol_row bind=Foot>
+		<sub>
+			
+			<mol_button_minor bind=Reload>
+				<title value="Reload" />
+				<event_click bidi=event_reload value=null />
+			</mol_button_minor>
+
+			<mol_button_minor bind=Add>
+				<title value="Add" />
+				<enabled bind=loaded value=false />
+				<event_click bidi=event_add value=null />
+			</mol_button_minor>
+
+			<mol_button_major bind=Save>
+				<title value="Save" />
+				<enabled bind=changed value=false />
+				<event_click bidi=event_save value=null />
+			</mol_button_major>
+			
+			<mol_status bind=Message>
+				<status bind=users_master></status>
+			</mol_status>
+
+		</sub>
+	</mol_row>
+		
+</mol_page>
+
+<mol_row bind=mol_app_users_item>
+	<sub>
+		
+		<mol_string bind=Title>
+			<value bidi=title string="" />
+		</mol_string>
+		
+		<mol_button_minor bind=Drop>
+			<sub value="Drop" />
+			<event_click bidi=event_drop value=null />
+		</mol_button_minor>
+		
+	</sub>
+</mol_row>
 ```
 
 # view.xml
@@ -51,9 +114,11 @@ $mol_app_users_item $mol_row
 		<prop:head>
 			
 			<prop:Filter extends="mol_string">
-				<hint>Search users on GitHub</hint>
+				<hint>
+					<prop:filter_hint locale="Search users on GitHub" />
+				</hint>
 				<value way="two">
-					<prop:searchQuery string="" />
+					<prop:filter_query string="" />
 				</value>
 			</prop:Filter>
 			
@@ -93,10 +158,10 @@ $mol_app_users_item $mol_row
 					<event_click bidi="event_save" value="null" />
 				</prop:Save>
 				
-				<prop:Message extends="mol_view">
-					<sub>
-						<prop:save_result string="" />
-					</sub>
+				<prop:Message extends="mol_status">
+					<status>
+						<prop:users_master value="null" />
+					</status>
 				</prop:Message>
 
 			</sub>
@@ -134,7 +199,7 @@ $mol_app_users_item $mol_row
 				"_extends": "mol_string",
 				"hint": "Search users on GitHub",
 				"value": {
-					"_bidi": "search_query",
+					"_bidi": "filter_query",
 					"_value": ""
 				}
 			},
@@ -195,11 +260,11 @@ $mol_app_users_item $mol_row
 				},
 				{
 					"_prop": "Message",
-					"_extends": "mol_view",
-					"sub": [
+					"_extends": "mol_status",
+					"status": [
 						{
-							"_prop": "save_result",
-							"_value": ""
+							"_prop": "users_master",
+							"_value": null
 						}
 					]
 				}
