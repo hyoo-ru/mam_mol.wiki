@@ -6,7 +6,7 @@ Comparison of component description formats. We use `view.tree` because it is co
 $mol_app_users $mol_page
 	head /
 		<= Filter $mol_string
-			hint @ filter_hint \Search users on GitHub
+			hint <= filter_hint @ \Search users on GitHub
 			value?val <=> filter_query?val \
 	body /
 		<= List $mol_list
@@ -14,15 +14,15 @@ $mol_app_users $mol_page
 	Foot $mol_row
 		sub /
 			<= Reload $mol_button_minor
-				title \Reload
+				title <= reload_title @ \Reload
 				event_click?val <=> event_reload?val null
 			<= Add $mol_button_minor
 				enabled <= loaded false 
-				title \Add
+				title <= add_title @ \Add
 				event_click?val <=> event_add?val null
 			<= Save $mol_button_major
 				enabled <= changed false 
-				title \Save
+				title <= save_title @ \Save
 				event_click?val <=> event_save?val null
 			<= Message $mol_status
 				status <= users_master /
@@ -32,8 +32,7 @@ $mol_app_users_item $mol_row
 		<= Titler $mol_string
 			value?val <=> title?val \
 		<= Drop $mol_button_minor
-			sub /
-				\Drop
+			title <= drop_title @ \Drop
 			event_click?val <=> event_drop?val null
 ```
 
@@ -45,7 +44,7 @@ $mol_app_users_item $mol_row
 	<head>
 		
 		<mol_string bind=Filter>
-			<hint locale="filter_hint" value="Search users on GitHub" />
+			<hint bind=filter_hint locale="Search users on GitHub" />
 			<value bidi=filter_query value="" />
 		</mol_string>
 		
@@ -63,18 +62,18 @@ $mol_app_users_item $mol_row
 		<sub>
 			
 			<mol_button_minor bind=Reload>
-				<title value="Reload" />
+				<title bind=reload_title locale="Reload" />
 				<event_click bidi=event_reload value=null />
 			</mol_button_minor>
 
 			<mol_button_minor bind=Add>
-				<title value="Add" />
+				<title bind=add_title locale="Add" />
 				<enabled bind=loaded value=false />
 				<event_click bidi=event_add value=null />
 			</mol_button_minor>
 
 			<mol_button_major bind=Save>
-				<title value="Save" />
+				<title bind=save_title locale="Save" />
 				<enabled bind=changed value=false />
 				<event_click bidi=event_save value=null />
 			</mol_button_major>
@@ -92,11 +91,11 @@ $mol_app_users_item $mol_row
 	<sub>
 		
 		<mol_string bind=Title>
-			<value bidi=title string="" />
+			<value bidi=title value="" />
 		</mol_string>
 		
 		<mol_button_minor bind=Drop>
-			<sub value="Drop" />
+			<sub bind=drop_title lcoale="Drop" />
 			<event_click bidi=event_drop value=null />
 		</mol_button_minor>
 		
@@ -138,12 +137,16 @@ $mol_app_users_item $mol_row
 			<sub>
 				
 				<prop:Reload extends="mol_button_minor">
-					<sub>Reload</sub>
+					<title>
+						<prop:reload_title locale="Reload" />
+					</title>
 					<event_click bidi="event_reload" value="null" />
 				</prop:Reload>
 
 				<prop:Add extends="mol_button_minor">
-					<sub>Add</sub>
+					<title>
+						<prop:add_title locale="Add" />
+					</title>
 					<enabled>
 						<prop:loaded value="false" />
 					</enabled>
@@ -151,7 +154,9 @@ $mol_app_users_item $mol_row
 				</prop:Add>
 
 				<prop:Save extends="mol_button_major">
-					<sub>Save</sub>
+					<title>
+						<prop:save_title locale="Save" />
+					</title>
 					<enabled>
 						<prop:changed value="false" />
 					</enabled>
@@ -177,7 +182,9 @@ $mol_app_users_item $mol_row
 			</prop:Title>
 			
 			<prop:Drop extends="mol_button_minor">
-				<sub>Drop</sub>
+				<title>
+					<prop:drop_title locale="Drop" />
+				</title>
 				<event_click bidi="event_drop" value="null" />
 			</prop:Drop>
 			
@@ -197,7 +204,10 @@ $mol_app_users_item $mol_row
 			{
 				"_prop": "Filter",
 				"_extends": "mol_string",
-				"hint": "Search users on GitHub",
+				"hint": {
+					"_prop": "filter_hint",
+					"_locale": "Search users on GitHub"
+				},
 				"value": {
 					"_bidi": "filter_query",
 					"_value": ""
@@ -220,9 +230,10 @@ $mol_app_users_item $mol_row
 				{
 					"_prop": "Reload",
 					"_extends": "mol_button_minor",
-					"sub": [
-						"Reload"
-					],
+					"title": {
+						"_prop": "reload_title",
+						"_locale": "Reload"
+					},
 					"event_click": {
 						"_bidi": "event_reload",
 						"_value": null
@@ -231,9 +242,10 @@ $mol_app_users_item $mol_row
 				{
 					"_prop": "Add",
 					"_extends": "mol_button_minor",
-					"sub": [
-						"Add"
-					],
+					"title": {
+						"_prop": "add_title",
+						"_locale": "Add"
+					},
 					"enabled": {
 						"_prop": "loaded",
 						"_value": false
@@ -246,9 +258,10 @@ $mol_app_users_item $mol_row
 				{
 					"_prop": "Save",
 					"_extends": "mol_button_major",
-					"sub": [
-						"Save"
-					],
+					"title": {
+						"_prop": "save_title",
+						"_locale": "Save"
+					},
 					"enabled": {
 						"_prop": "changed",
 						"_value": false
@@ -285,7 +298,10 @@ $mol_app_users_item $mol_row
 			{
 				"_prop": "Drop",
 				"_extends": "mol_button_minor",
-				"sub": [ "Drop" ] ,
+				"title": {
+					"_prop": "drop_title",
+					"_locale": "Drop"
+				},
 				"event_click": {
 					"_bidi": "event_drop",
 					"_value": null,
