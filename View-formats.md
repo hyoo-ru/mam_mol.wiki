@@ -29,11 +29,361 @@ $mol_app_users $mol_page
 
 $mol_app_users_item $mol_row
 	sub /
-		<= Titler $mol_string
+		<= Title $mol_string
 			value?val <=> title?val \
 		<= Drop $mol_button_minor
 			title <= drop_title @ \Drop
 			event_click?val <=> event_drop?val null
+```
+
+# view.ts
+
+```
+namespace $ { export class $mol_app_users extends $mol_page {
+
+	/// head / <= Head_row -
+	head() {
+		return [].concat( this.Filter() )
+	}
+
+	/// Filter $mol_string 
+	/// 	hint <= filter_hint - 
+	/// 	value?val <=> query?val -
+	@ $mol_mem
+	Filter() {
+		const obj = new this.$.$mol_string
+		obj.hint = () => this.filter_hint()
+		obj.value = ( val? : any ) => this.query( val )
+		return obj
+	}
+
+	/// filter_hint @ \Search users on GitHub
+	filter_hint() {
+		return this.$.$mol_locale.text( "$mol_app_users_filter_hint" )
+	}
+
+	/// query?val \
+	@ $mol_mem
+	query( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : ""
+	}
+
+	/// body / <= List -
+	body() {
+		return [].concat( this.List() )
+	}
+
+	/// List $mol_list 
+	/// 	rows <= user_rows - 
+	/// 	Empty <= Empty -
+	@ $mol_mem
+	List() {
+		const obj = new this.$.$mol_list
+		obj.rows = () => this.user_rows()
+		return obj
+	}
+
+	/// user_rows /
+	user_rows() {
+		return [] as any[]
+	}
+
+	/// Foot $mol_row sub / 
+	/// 	<= Reload - 
+	/// 	<= Add - 
+	/// 	<= Save - 
+	/// 	<= Message -
+	@ $mol_mem
+	Foot() {
+		const obj = new this.$.$mol_row
+		obj.sub = () => [].concat( this.Reload() , this.Add() , this.Save() , this.Message() )
+		return obj
+	}
+
+	/// Reload $mol_button_minor 
+	/// 	title <= reload_title - 
+	/// 	event_click?val <=> event_reload?val -
+	@ $mol_mem
+	Reload() {
+		const obj = new this.$.$mol_button_minor
+		obj.title = () => this.reload_title()
+		obj.event_click = ( val? : any ) => this.event_reload( val )
+		return obj
+	}
+
+	/// reload_title @ \Reload
+	reload_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_reload_title" )
+	}
+
+	/// event_reload?val null
+	@ $mol_mem
+	event_reload( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : null as any
+	}
+
+	/// Add $mol_button_minor 
+	/// 	enabled <= loaded - 
+	/// 	title <= add_title - 
+	/// 	event_click?val <=> event_add?val -
+	@ $mol_mem
+	Add() {
+		const obj = new this.$.$mol_button_minor
+		obj.enabled = () => this.loaded()
+		obj.title = () => this.add_title()
+		obj.event_click = ( val? : any ) => this.event_add( val )
+		return obj
+	}
+
+	/// loaded false
+	loaded() {
+		return false
+	}
+
+	/// add_title @ \Add
+	add_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_add_title" )
+	}
+
+	/// event_add?val null
+	@ $mol_mem
+	event_add( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : null as any
+	}
+
+	/// Save $mol_button_major 
+	/// 	enabled <= changed - 
+	/// 	title <= save_title - 
+	/// 	event_click?val <=> event_save?val -
+	@ $mol_mem
+	Save() {
+		const obj = new this.$.$mol_button_major
+		obj.enabled = () => this.changed()
+		obj.title = () => this.save_title()
+		obj.event_click = ( val? : any ) => this.event_save( val )
+		return obj
+	}
+
+	/// changed false
+	changed() {
+		return false
+	}
+
+	/// save_title @ \Save
+	save_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_save_title" )
+	}
+
+	/// event_save?val null
+	@ $mol_mem
+	event_save( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : null as any
+	}
+
+	/// Message $mol_status status <= users_master -
+	@ $mol_mem
+	Message() {
+		const obj = new this.$.$mol_status
+		obj.status = () => this.users_master()
+		return obj
+	}
+
+	/// users_master /
+	users_master() {
+		return [] as any[]
+	}
+
+} }
+
+namespace $ { export class $mol_app_users_item extends $mol_row {
+
+	/// sub / 
+	/// 	<= Title - 
+	/// 	<= Drop -
+	sub() {
+		return [].concat( this.Title() , this.Drop() )
+	}
+
+	/// Title $mol_string value?val <=> title?val -
+	@ $mol_mem
+	Title() {
+		const obj = new this.$.$mol_string
+		obj.value = ( val? : any ) => this.title( val )
+		return obj
+	}
+
+	/// title?val \
+	@ $mol_mem
+	title( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : ""
+	}
+
+	/// Drop $mol_button_minor 
+	/// 	sub / <= drop_title - 
+	/// 	event_click?val <=> event_drop?val -
+	@ $mol_mem
+	Drop() {
+		const obj = new this.$.$mol_button_minor
+		obj.title = () => this.drop_title()
+		obj.event_click = ( val? : any ) => this.event_drop( val )
+		return obj
+	}
+
+	/// drop_title \Drop
+	drop_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_item_drop_title" )
+	}
+
+	/// event_drop?val null
+	@ $mol_mem
+	event_drop( val? : any , force? : $mol_atom_force ) {
+		return ( val !== void 0 ) ? val : null as any
+	}
+
+} }
+```
+
+# view.jsx
+
+```
+class $mol_app_users extends $mol_page {
+	
+	head() {
+		return [].concat( this.Filter() )
+	}
+
+	Filter() {
+		return <this.$.$mol_string
+			hint={ this.filter_hint() }
+			value={ this.query() }
+			onValueChange={ event => this.onQueryChange( event ) }
+		/>
+	}
+
+	filter_hint() {
+		return this.$.$mol_locale.text( "$mol_app_users_filter_hint" )
+	}
+
+	query() {
+		return ""
+	}
+
+	onQueryChange( event ) {}
+
+	body() {
+		return [].concat( this.List() )
+	}
+
+	List() {
+		return <this.$.$mol_list
+			rows={ this.user_rows() }
+		/>
+	}
+
+	user_rows() {
+		return []
+	}
+
+	Foot() {
+		return <this.$.$mol_row
+			sub={ [].concat( this.Reload() , this.Add() , this.Save() , this.Message() ) }
+		/>
+	}
+
+	Reload() {
+		return <this.$.$mol_button_minor
+			title={ this.reload_title() }
+			event_click={ event => this.event_reload( event ) }
+		/>
+	}
+
+	reload_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_reload_title" )
+	}
+
+	event_reload( event ) {}
+
+	Add() {
+		return <this.$.$mol_button_minor
+			enabled={ this.loaded() }
+			title={ this.add_title() }
+			event_click={ event => this.event_add( event ) }
+		/>
+	}
+
+	loaded() {
+		return false
+	}
+
+	add_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_add_title" )
+	}
+
+	event_add( event ) {}
+
+	Save() {
+		return <this.$.$mol_button_major
+			enabled={ this.changed() }
+			title={ this.save_title() }
+			event_click={ event => this.event_save( event ) }
+		/>
+	}
+
+	changed() {
+		return false
+	}
+
+	save_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_save_title" )
+	}
+
+	event_save( event ) {}
+
+	Message() {
+		return <this.$.$mol_status
+			status={ this.users_master() }
+		/>
+	}
+
+	users_master() {
+		return []
+	}
+
+}
+
+class $mol_app_users_item extends $mol_row {
+
+	sub() {
+		return [].concat( this.Title() , this.Drop() )
+	}
+
+	Title() {
+		return <this.$.$mol_string
+			value={ this.title() }
+			onValueChange={ event => this.onTitleChane( event ) }
+		/>
+	}
+
+	title() {
+		return ""
+	}
+
+	onTitleChange( event ) {}
+
+	Drop() {
+		return <this.$.$mol_button_minor
+			title={ this.drop_title() }
+			event_click={ event => this.event_drop( event ) }
+		/>
+	}
+
+	drop_title() {
+		return this.$.$mol_locale.text( "$mol_app_users_item_drop_title" )
+	}
+
+	event_drop( event ) {}
+
+}
 ```
 
 # view.html
