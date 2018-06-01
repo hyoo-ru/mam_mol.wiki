@@ -299,7 +299,7 @@ class $mol_app_users_item extends $mol_row {
         }) ,
         
         this.Drop = new $mol_button_minor({
-			title : drop_title = locale`Drop` ,
+            title : drop_title = locale`Drop` ,
             click$ : this.drop ,
         }) ,
 
