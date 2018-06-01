@@ -38,7 +38,7 @@ $mol_app_users_item $mol_row
 
 # view.ts
 
-```
+```typescript
 namespace $ { export class $mol_app_users extends $mol_page {
 
 	/// head / <= Head_row -
@@ -245,7 +245,7 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 
 # view.js
 
-```
+```javascript
 class $mol_app_users extends $mol_page {
     
     head = [
