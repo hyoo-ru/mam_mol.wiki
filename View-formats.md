@@ -2,7 +2,7 @@ Comparison of component description formats. We use `view.tree` because it is co
 
 # view.tree
 
-```c#
+```typescript
 $mol_app_users $mol_page
 	head /
 		<= Filter $mol_string
