@@ -269,19 +269,19 @@ class $mol_app_users extends $mol_page {
 				click$ : this.reload ,
 			}) ,
 
-			this.Add = $mol_button_minor({
+			this.Add = new $mol_button_minor({
 				enabled : this.add_enabled = this.loaded = false ,
 				title : this.add_title = locale`Add` ,
 				click$ : this.add ,
 			}) ,
 
-			this.Save = $mol_button_major({
+			this.Save = new $mol_button_major({
 				enabled : this.save_enabled = this.changed = false ,
 				title : this.save_title = locale`Save` ,
 				click$ : this.save ,
 			}) ,
 
-			this.Message = $mol_status({
+			this.Message = new $mol_status({
 				status : this.users_master = [] ,
 			}) ,
 
