@@ -243,6 +243,71 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 } }
 ```
 
+# view.js
+
+```
+class $mol_app_users extends $mol_page {
+    
+    head = [
+        this.Filter = new $mol_string({
+            hint : this.filter_hint = locale`Search users on GitHub` ,
+            value$ : this.filter_query = '' ,
+        }) ,
+    ]
+    
+    body = [
+        this.List = new $mol_list({
+            rows : this.user_rows = [] ,
+        }) ,
+    ]
+
+    Foot = new $mol_row({
+        sub : [
+
+            this.Reload = new $mol_button_minor({
+                title : this.reload_title = locale`Reload` ,
+                click$ : this.reload ,
+            }) ,
+
+            this.Add = $mol_button_minor({
+				enabled : this.add_enabled = this.loaded = false ,
+				title : this.add_title = locale`Add` ,
+				click$ : this.add ,
+            }) ,
+
+            this.Save = $mol_button_major({
+				enabled : this.save_enabled = this.changed = false ,
+				title : this.save_title = locale`Save` ,
+				click$ : this.save ,
+            }) ,
+
+            this.Message = $mol_status({
+                status : this.users_master = [] ,
+            }) ,
+
+        ] ,
+    })
+
+}
+
+class $mol_app_users_item extends $mol_row {
+
+    sub = [ 
+        
+        this.Title = new $mol_string({
+            value$ : this.title = '' ,
+        }) ,
+        
+        this.Drop = new $mol_button_minor({
+			title : drop_title = locale`Drop` ,
+            click$ : this.drop ,
+        }) ,
+
+    ]
+
+}
+```
+
 # view.html
 
 ```html
