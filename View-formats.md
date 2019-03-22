@@ -302,7 +302,7 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 		</mol_string>
 		
 		<mol_button_minor bind=Drop>
-			<sub bind=drop_title lcoale="Drop" />
+			<sub bind=drop_title locale="Drop" />
 			<event_click bidi=event_drop value=null />
 		</mol_button_minor>
 		
