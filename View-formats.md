@@ -249,39 +249,39 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 export class $mol_app_users extends $mol_page {
 	
 	this.head() = [
-		this.Filter() = $mol_string.make({
+		this.Filter() = $mol_string({
 			hint : ()=> this.filter_hint() = $mol_locale.text( this , 'Search users on GitHub' ),
 			value : (next) => this.filter_query( next ) = '',
 		})
 	]
 	
 	this.body() = [
-		this.List() = $mol_list.make({
+		this.List() = $mol_list({
 			rows = ()=> this.user_rows() = []
 		})
 	]
 	
-	this.Foot() = $mol_row.make({
+	this.Foot() = $mol_row({
 		sub = ()=> [
 			
-			this.Reload() = $mol_button_minor.make({
+			this.Reload() = $mol_button_minor({
 				title = ()=> this.reload_title() = $mol_locale.text( this , 'Reload' ),
 				event_click = (val)=> this.event_reload(val) = null,
 			}),
 			
-			this.Add() = $mol_button_minor.make({
+			this.Add() = $mol_button_minor({
 				enabled = ()=> this.loaded() = false,
 				title = ()=> this.add_title() = $mol_locale.text( this , 'Add' ),
 				event_click = (val)=> this.event_add(val) = null,
 			}),
 
-			this.Save() = $mol_button_major.make({
+			this.Save() = $mol_button_major({
 				enabled = ()=> this.changed() = false 
 				title = ()=> this.save_title() = $mol_locale.text( this , 'Save' )
 				event_click = (val)=> this.event_save(val) = null
 			}),
 
-			this.Message() = $mol_status.make({
+			this.Message() = $mol_status({
 				status = ()=> this.users_master() = []
 			}),
 
@@ -294,11 +294,11 @@ export class $mol_app_users_item extends $mol_row {
 	
 	this.sub() = [
 
-		this.Title() = $mol_string.make({
+		this.Title() = $mol_string({
 			value = (val)=> this.title(val) = ''
 		}),
 
-		this.Drop() = $mol_button_minor.make({
+		this.Drop() = $mol_button_minor({
 			title = ()=> this.drop_title() = $mol_locale.text( this , 'Drop' ),
 			event_click = (val)=> this.event_drop(val) = null,
 		}),
