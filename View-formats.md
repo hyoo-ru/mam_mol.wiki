@@ -210,7 +210,7 @@ export class $mol_app_users extends $mol_page {
 	
 	this.body() = ()=> [
 		this.List() = ()=> $mol_list({
-			rows = ()=> this.user_rows() = ()=> []
+			rows : ()=> this.user_rows() = ()=> []
 		})
 	]
 	
@@ -218,24 +218,24 @@ export class $mol_app_users extends $mol_page {
 		sub = ()=> [
 			
 			this.Reload() = ()=> $mol_button_minor({
-				title = ()=> this.reload_title() = ()=> $mol_locale.text( this , 'Reload' ),
-				event_click = (val)=> this.event_reload(val) = (val)=> null,
+				title : ()=> this.reload_title() = ()=> $mol_locale.text( this , 'Reload' ),
+				event_click : (val)=> this.event_reload(val) = (val)=> null,
 			}),
 			
 			this.Add() = ()=> $mol_button_minor({
-				enabled = ()=> this.loaded() = ()=> false,
-				title = ()=> this.add_title() = ()=> $mol_locale.text( this , 'Add' ),
-				event_click = (val)=> this.event_add(val) = (val)=> null,
+				enabled : ()=> this.loaded() = ()=> false,
+				title : ()=> this.add_title() = ()=> $mol_locale.text( this , 'Add' ),
+				event_click : (val)=> this.event_add(val) = (val)=> null,
 			}),
 
 			this.Save() = ()=> $mol_button_major({
-				enabled = ()=> this.changed() = ()=> false 
-				title = ()=> this.save_title() = ()=> $mol_locale.text( this , 'Save' )
-				event_click = (val)=> this.event_save(val) = (val)=> null
+				enabled : ()=> this.changed() = ()=> false 
+				title : ()=> this.save_title() = ()=> $mol_locale.text( this , 'Save' )
+				event_click : (val)=> this.event_save(val) = (val)=> null
 			}),
 
 			this.Message() = ()=> $mol_status({
-				status = ()=> this.users_master() = ()=> []
+				status : ()=> this.users_master() = ()=> []
 			}),
 
 		]
@@ -248,12 +248,12 @@ export class $mol_app_users_item extends $mol_row {
 	this.sub() = ()=> [
 
 		this.Title() = ()=> $mol_string({
-			value = (val)=> this.title(val) = ()=> ''
+			value : (val)=> this.title(val) = ()=> ''
 		}),
 
 		this.Drop() = ()=> $mol_button_minor({
-			title = ()=> this.drop_title() = ()=> $mol_locale.text( this , 'Drop' ),
-			event_click = (val)=> this.event_drop(val) = (val)=> null,
+			title : ()=> this.drop_title() = ()=> $mol_locale.text( this , 'Drop' ),
+			event_click : (val)=> this.event_drop(val) = (val)=> null,
 		}),
 
 	]
