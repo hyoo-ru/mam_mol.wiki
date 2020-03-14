@@ -41,14 +41,10 @@ $mol_app_users_item $mol_row
 ```typescript
 namespace $ { export class $mol_app_users extends $mol_page {
 
-	/// head / <= Head_row -
 	head() {
 		return [].concat( this.Filter() )
 	}
 
-	/// Filter $mol_string 
-	/// 	hint <= filter_hint - 
-	/// 	value?val <=> query?val -
 	@ $mol_mem
 	Filter() {
 		const obj = new this.$.$mol_string
@@ -57,25 +53,19 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// filter_hint @ \Search users on GitHub
 	filter_hint() {
 		return this.$.$mol_locale.text( "$mol_app_users_filter_hint" )
 	}
 
-	/// query?val \
 	@ $mol_mem
 	query( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : ""
 	}
 
-	/// body / <= List -
 	body() {
 		return [].concat( this.List() )
 	}
 
-	/// List $mol_list 
-	/// 	rows <= user_rows - 
-	/// 	Empty <= Empty -
 	@ $mol_mem
 	List() {
 		const obj = new this.$.$mol_list
@@ -83,16 +73,10 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// user_rows /
 	user_rows() {
 		return [] as any[]
 	}
 
-	/// Foot $mol_row sub / 
-	/// 	<= Reload - 
-	/// 	<= Add - 
-	/// 	<= Save - 
-	/// 	<= Message -
 	@ $mol_mem
 	Foot() {
 		const obj = new this.$.$mol_row
@@ -100,9 +84,6 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// Reload $mol_button_minor 
-	/// 	title <= reload_title - 
-	/// 	event_click?val <=> event_reload?val -
 	@ $mol_mem
 	Reload() {
 		const obj = new this.$.$mol_button_minor
@@ -111,21 +92,15 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// reload_title @ \Reload
 	reload_title() {
 		return this.$.$mol_locale.text( "$mol_app_users_reload_title" )
 	}
 
-	/// event_reload?val null
 	@ $mol_mem
 	event_reload( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : null as any
 	}
 
-	/// Add $mol_button_minor 
-	/// 	enabled <= loaded - 
-	/// 	title <= add_title - 
-	/// 	event_click?val <=> event_add?val -
 	@ $mol_mem
 	Add() {
 		const obj = new this.$.$mol_button_minor
@@ -135,26 +110,19 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// loaded false
 	loaded() {
 		return false
 	}
 
-	/// add_title @ \Add
 	add_title() {
 		return this.$.$mol_locale.text( "$mol_app_users_add_title" )
 	}
 
-	/// event_add?val null
 	@ $mol_mem
 	event_add( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : null as any
 	}
 
-	/// Save $mol_button_major 
-	/// 	enabled <= changed - 
-	/// 	title <= save_title - 
-	/// 	event_click?val <=> event_save?val -
 	@ $mol_mem
 	Save() {
 		const obj = new this.$.$mol_button_major
@@ -164,23 +132,19 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// changed false
 	changed() {
 		return false
 	}
 
-	/// save_title @ \Save
 	save_title() {
 		return this.$.$mol_locale.text( "$mol_app_users_save_title" )
 	}
 
-	/// event_save?val null
 	@ $mol_mem
 	event_save( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : null as any
 	}
 
-	/// Message $mol_status status <= users_master -
 	@ $mol_mem
 	Message() {
 		const obj = new this.$.$mol_status
@@ -188,7 +152,6 @@ namespace $ { export class $mol_app_users extends $mol_page {
 		return obj
 	}
 
-	/// users_master /
 	users_master() {
 		return [] as any[]
 	}
@@ -197,14 +160,10 @@ namespace $ { export class $mol_app_users extends $mol_page {
 
 namespace $ { export class $mol_app_users_item extends $mol_row {
 
-	/// sub / 
-	/// 	<= Title - 
-	/// 	<= Drop -
 	sub() {
 		return [].concat( this.Title() , this.Drop() )
 	}
 
-	/// Title $mol_string value?val <=> title?val -
 	@ $mol_mem
 	Title() {
 		const obj = new this.$.$mol_string
@@ -212,15 +171,11 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 		return obj
 	}
 
-	/// title?val \
 	@ $mol_mem
 	title( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : ""
 	}
 
-	/// Drop $mol_button_minor 
-	/// 	sub / <= drop_title - 
-	/// 	event_click?val <=> event_drop?val -
 	@ $mol_mem
 	Drop() {
 		const obj = new this.$.$mol_button_minor
@@ -229,12 +184,10 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 		return obj
 	}
 
-	/// drop_title \Drop
 	drop_title() {
 		return this.$.$mol_locale.text( "$mol_app_users_item_drop_title" )
 	}
 
-	/// event_drop?val null
 	@ $mol_mem
 	event_drop( val? : any , force? : $mol_atom_force ) {
 		return ( val !== void 0 ) ? val : null as any
@@ -248,41 +201,41 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 ```typescript
 export class $mol_app_users extends $mol_page {
 	
-	this.head() = [
-		this.Filter() = $mol_string({
-			hint : ()=> this.filter_hint() = $mol_locale.text( this , 'Search users on GitHub' ),
-			value : (next) => this.filter_query( next ) = '',
+	this.head() = ()=> [
+		this.Filter() = ()=> $mol_string({
+			hint : ()=> this.filter_hint() = ()=> $mol_locale.text( this , 'Search users on GitHub' ),
+			value : (next) => this.filter_query( next ) = ()=> '',
 		})
 	]
 	
-	this.body() = [
-		this.List() = $mol_list({
-			rows = ()=> this.user_rows() = []
+	this.body() = ()=> [
+		this.List() = ()=> $mol_list({
+			rows = ()=> this.user_rows() = ()=> []
 		})
 	]
 	
-	this.Foot() = $mol_row({
+	this.Foot() = ()=> $mol_row({
 		sub = ()=> [
 			
-			this.Reload() = $mol_button_minor({
-				title = ()=> this.reload_title() = $mol_locale.text( this , 'Reload' ),
-				event_click = (val)=> this.event_reload(val) = null,
+			this.Reload() = ()=> $mol_button_minor({
+				title = ()=> this.reload_title() = ()=> $mol_locale.text( this , 'Reload' ),
+				event_click = (val)=> this.event_reload(val) = (val)=> null,
 			}),
 			
-			this.Add() = $mol_button_minor({
-				enabled = ()=> this.loaded() = false,
-				title = ()=> this.add_title() = $mol_locale.text( this , 'Add' ),
-				event_click = (val)=> this.event_add(val) = null,
+			this.Add() = ()=> $mol_button_minor({
+				enabled = ()=> this.loaded() = ()=> false,
+				title = ()=> this.add_title() = ()=> $mol_locale.text( this , 'Add' ),
+				event_click = (val)=> this.event_add(val) = (val)=> null,
 			}),
 
-			this.Save() = $mol_button_major({
-				enabled = ()=> this.changed() = false 
-				title = ()=> this.save_title() = $mol_locale.text( this , 'Save' )
-				event_click = (val)=> this.event_save(val) = null
+			this.Save() = ()=> $mol_button_major({
+				enabled = ()=> this.changed() = ()=> false 
+				title = ()=> this.save_title() = ()=> $mol_locale.text( this , 'Save' )
+				event_click = (val)=> this.event_save(val) = (val)=> null
 			}),
 
-			this.Message() = $mol_status({
-				status = ()=> this.users_master() = []
+			this.Message() = ()=> $mol_status({
+				status = ()=> this.users_master() = ()=> []
 			}),
 
 		]
@@ -292,15 +245,15 @@ export class $mol_app_users extends $mol_page {
 
 export class $mol_app_users_item extends $mol_row {
 	
-	this.sub() = [
+	this.sub() = ()=> [
 
-		this.Title() = $mol_string({
-			value = (val)=> this.title(val) = ''
+		this.Title() = ()=> $mol_string({
+			value = (val)=> this.title(val) = ()=> ''
 		}),
 
-		this.Drop() = $mol_button_minor({
-			title = ()=> this.drop_title() = $mol_locale.text( this , 'Drop' ),
-			event_click = (val)=> this.event_drop(val) = null,
+		this.Drop() = ()=> $mol_button_minor({
+			title = ()=> this.drop_title() = ()=> $mol_locale.text( this , 'Drop' ),
+			event_click = (val)=> this.event_drop(val) = (val)=> null,
 		}),
 
 	]
