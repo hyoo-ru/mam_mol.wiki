@@ -243,6 +243,71 @@ namespace $ { export class $mol_app_users_item extends $mol_row {
 } }
 ```
 
+# view.ts-like
+
+```typescript
+export class $mol_app_users extends $mol_page {
+	
+	this.head() = [
+		this.Filter() = $mol_string.make({
+			hint : ()=> this.filter_hint() = $mol_locale.text( this , 'Search users on GitHub' ),
+			value : (next) => this.filter_query( next ) = '',
+		})
+	]
+	
+	this.body() = [
+		this.List() = $mol_list.make({
+			rows = ()=> this.user_rows() = []
+		})
+	]
+	
+	this.Foot() = $mol_row.make({
+		sub = ()=> [
+			
+			this.Reload() = $mol_button_minor.make({
+				title = ()=> this.reload_title() = $mol_locale.text( this , 'Reload' ),
+				event_click = (val)=> this.event_reload(val) = null,
+			}),
+			
+			this.Add() = $mol_button_minor.make({
+				enabled = ()=> this.loaded() = false,
+				title = ()=> this.add_title() = $mol_locale.text( this , 'Add' ),
+				event_click = (val)=> this.event_add(val) = null,
+			}),
+
+			this.Save() = $mol_button_major.make({
+				enabled = ()=> this.changed() = false 
+				title = ()=> this.save_title() = $mol_locale.text( this , 'Save' )
+				event_click = (val)=> this.event_save(val) = null
+			}),
+
+			this.Message() = $mol_status.make({
+				status = ()=> this.users_master() = []
+			}),
+
+		]
+	})
+
+}
+
+export class $mol_app_users_item extends $mol_row {
+	
+	this.sub() = [
+
+		this.Title() = $mol_string.make({
+			value = (val)=> this.title(val) = ''
+		}),
+
+		this.Drop() = $mol_button_minor.make({
+			title = ()=> this.drop_title() = $mol_locale.text( this , 'Drop' ),
+			event_click = (val)=> this.event_drop(val) = null,
+		}),
+
+	]
+
+}
+```
+
 # view.html
 
 ```html
