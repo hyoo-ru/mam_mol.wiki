@@ -1,1 +1,1 @@
-Welcome to the mol wiki!
+# [Technical Analisis](Technical Analisis)
