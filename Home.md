@@ -1,7 +1,7 @@
 # Targeting
 
 - [[Principles]]
-- [[Target Audience]]
+- [[Audience]]
 
 # Technical Analysis
 
