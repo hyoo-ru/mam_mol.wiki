@@ -1,1 +1,1 @@
-# [Technical Analisis](Technical Analisis)
+- [Technical Analysis](Technical Analysis)
