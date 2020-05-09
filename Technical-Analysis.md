@@ -1,1 +1,6 @@
 - [[Hash based vs Pseudostatic routing]]
+- [[Micro vs Macro Frontends]]
+- [[Minification]]
+- [[PascalCase-camelCase-kebab-case-snake_case]]
+- [[Versioning vs Open Close Principle]]
+- [[View Formats]]
