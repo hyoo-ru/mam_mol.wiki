@@ -1,1 +1,3 @@
+- [[Principles]]
+- [[Target Audience]]
 - [[Technical Analysis]]
