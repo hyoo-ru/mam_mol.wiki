@@ -13,7 +13,7 @@
 - [[Optimistic vs Pessimistic vs Realistic UI]]
 - [[Minification]]
 - [[PascalCase-camelCase-kebab-case-snake_case]]
-- [[Versioning vs Open Close Principle]]
+- [[SemVer vs VerLess]]
 - [[View Formats]]
 - [[Tabs vs Spaces]]
 - [[Unix vs Windows Line Ends]]
