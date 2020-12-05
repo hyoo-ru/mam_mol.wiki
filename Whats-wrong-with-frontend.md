@@ -12,3 +12,4 @@
 ## Mobx
 ## Rx
 ## Бандлеры, treeshaking, common-bundle, webpack dll
+## Что не так с разработчиками frontend
