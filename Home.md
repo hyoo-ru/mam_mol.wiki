@@ -12,7 +12,7 @@
 - [[Micro vs Macro Frontends]]
 - [[Optimistic vs Pessimistic vs Realistic UI]]
 - [[Minification]]
-- [[PascalCase-camelCase-kebab-case-snake_case]]
+- [[PascalCase vs camelCase vs kebab-case vs snake_case]]
 - [[SemVer vs VerLess]]
 - [[View Formats]]
 - [[Tabs vs Spaces]]
