@@ -1,3 +1,6 @@
+- [FQN](https://en.wikipedia.org/wiki/Fully_qualified_name)
+- [Imports](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
+
 # Типы импортов
 
 В JS и во многих других языках есть импорты двух видов: конкретные и массовые.
