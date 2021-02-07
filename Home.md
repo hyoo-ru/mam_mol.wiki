@@ -4,6 +4,7 @@
 
 - [[Principles]]
 - [[Audience]]
+- [[Competences]]
 
 # Technical Analysis
 
