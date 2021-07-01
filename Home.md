@@ -8,6 +8,7 @@
 
 # Technical Analysis
 
+- [[Inversion of control]]
 - [[Fully Qualified Names vs Imports]]
 - [[Hash based vs Pseudostatic routing]]
 - [[Micro vs Macro Frontends]]
