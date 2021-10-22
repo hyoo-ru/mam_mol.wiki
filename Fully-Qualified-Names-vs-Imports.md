@@ -1,4 +1,4 @@
-- [Fully Qualified Name](https://en.wikipedia.org/wiki/Fully_qualified_name)
+- [Fully Qualified Name или FQN](https://en.wikipedia.org/wiki/Fully_qualified_name)
 - [Import](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/import)
 
 # Типы импортов
