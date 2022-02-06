@@ -20,3 +20,4 @@
 - [[Tabs vs Spaces]]
 - [[Unix vs Windows Line Ends]]
 - [[scrum]]
+- [[Error handling in components]]
