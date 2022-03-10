@@ -10,6 +10,7 @@
 # Technical Analysis
 
 - [[Inversion of control]]
+- [[Constructors vs method patch]]
 - [[Fully Qualified Names vs Imports]]
 - [[Hash based vs Pseudostatic routing]]
 - [[Micro vs Macro Frontends]]
