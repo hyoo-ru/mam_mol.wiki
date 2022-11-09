@@ -21,6 +21,6 @@
 - [[View Formats]]
 - [[Tabs vs Spaces]]
 - [[Unix vs Windows Line Ends]]
-- [[scrum]]
+- [[Scrum]]
 - [[Error handling in components]]
 - [[VirtualDOM vs IncrementalDOM vs RemakeDOM vs ShadowDOM vs ManualDOM vs DirectDOM]]
