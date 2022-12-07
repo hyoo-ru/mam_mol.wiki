@@ -26,3 +26,4 @@
 - [[VirtualDOM vs IncrementalDOM vs RemakeDOM vs ShadowDOM vs ManualDOM vs DirectDOM]]
 - [[SSR Hydration vs PWA]]
 - [[SSR: No vs Server Mode vs Sandbox]]
+- [[Fonts: Custom vs System]]
