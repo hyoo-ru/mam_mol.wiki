@@ -1,7 +1,7 @@
 **Hash based: `http://example.org/#product=123/order`**
 
 - One more symbol
-- Can not navigate to element by id
+- Isn't compatible with standard hash-based anchoring to element by id
 
 **Pseudo static: `http://example.org/product=123/order`**
 
