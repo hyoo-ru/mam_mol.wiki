@@ -6,7 +6,7 @@
 **Pseudo static: `http://example.org/product=123/order`**
 
 - Server-side routing required
-- Can not use static server
-- Can not use CDN
-- Can not use in Cordova
+- Isn't compatible with static server
+- Isn't compatible with CDN
+- Isn't compatible with Cordova
 - HTML сache littering
