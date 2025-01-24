@@ -8,7 +8,7 @@
 - [[Audience]]
 - [[Competences]]
 
-# Technical Analysis
+# [Actual Technical Analysis](https://page.hyoo.ru/#!=ggj5i7_4ou8ny)
 
 - [[Inversion of control]]
 - [[Constructors vs method patch]]
